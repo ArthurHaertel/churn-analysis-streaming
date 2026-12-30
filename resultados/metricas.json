@@ -2,75 +2,75 @@
   "usuarios_painel": 145000,
   "usuarios_treino": 81373,
   "usuarios_teste": 77835,
-  "churn_treino": 0.2928121121256436,
-  "churn_teste": 0.32222008094045096,
+  "churn_treino": 0.292812,
+  "churn_teste": 0.32222,
   "retencao": {
-    "1 dia": 0.4250891546045731,
-    "2 a 3 dias": 0.6828386494839349,
-    "4 a 7 dias": 0.9425925925925925
+    "1 dia": 0.425089,
+    "2 a 3 dias": 0.682839,
+    "4 a 7 dias": 0.942593
   },
-  "voltaram_depois": 0.4328702732194569,
+  "voltaram_depois": 0.43287,
   "modelos": {
     "Regra: dias sem acesso": {
-      "auc": 0.6919942874111724,
-      "precisao_media": 0.46465390812395846,
+      "auc": 0.691994,
+      "precisao_media": 0.464654,
       "brier": null,
-      "precisao_top20": 0.5107599409006232,
-      "recall_top20": 0.3170255183413078,
-      "lift_top10": 1.627885857752622
+      "precisao_top20": 0.51076,
+      "recall_top20": 0.317026,
+      "lift_top10": 1.627886
     },
     "Regra: poucos dias ativos em 28": {
-      "auc": 0.7125310057007227,
-      "precisao_media": 0.490143485748158,
+      "auc": 0.712531,
+      "precisao_media": 0.490143,
       "brier": null,
-      "precisao_top20": 0.54641228239224,
-      "recall_top20": 0.33915470494417865,
-      "lift_top10": 1.7738094981977508
+      "precisao_top20": 0.546412,
+      "recall_top20": 0.339155,
+      "lift_top10": 1.773809
     },
     "Regressão logística": {
-      "auc": 0.7356937825496181,
-      "precisao_media": 0.513286822769729,
-      "brier": 0.1875139710281654,
-      "precisao_top20": 0.5544420890344961,
-      "recall_top20": 0.34413875598086124,
-      "lift_top10": 1.7849730553902743
+      "auc": 0.735694,
+      "precisao_media": 0.513287,
+      "brier": 0.187514,
+      "precisao_top20": 0.554442,
+      "recall_top20": 0.344139,
+      "lift_top10": 1.784973
     },
     "Gradient boosting": {
-      "auc": 0.7494595692041557,
-      "precisao_media": 0.523978566386171,
-      "brier": 0.18301390965709358,
-      "precisao_top20": 0.5535427506905634,
-      "recall_top20": 0.34358054226475276,
-      "lift_top10": 1.773410799726589
+      "auc": 0.74946,
+      "precisao_media": 0.523979,
+      "brier": 0.183014,
+      "precisao_top20": 0.553543,
+      "recall_top20": 0.343581,
+      "lift_top10": 1.773411
     }
   },
   "melhor_modelo": "Gradient boosting",
   "melhor_regra": "Regra: poucos dias ativos em 28",
   "ic_auc_modelo_menos_regra": [
-    0.03522546360458578,
-    0.0390003972073943
+    0.035225,
+    0.039
   ],
   "importancia": {
-    "dias_ativos_28": 0.04606798871260424,
-    "dias_sem_acesso": 0.03413955985099274,
-    "dias_ativos_7": 0.008804576217267527,
-    "horas_7": 0.004787349164257604,
-    "horas_28": 0.003024479878765566,
-    "videos_28": 0.0027052504686625456,
-    "parcela_abertura_tipo_1": 0.0024825850328962598,
-    "dias_ativos_14": 0.001782375100647456,
-    "tendencia_dias": 0.0015164781189126082,
-    "dias_com_video_28": -0.0004936090136751966
+    "dias_ativos_28": 0.046068,
+    "dias_sem_acesso": 0.03414,
+    "dias_ativos_7": 0.008805,
+    "horas_7": 0.004787,
+    "horas_28": 0.003024,
+    "videos_28": 0.002705,
+    "parcela_abertura_tipo_1": 0.002483,
+    "dias_ativos_14": 0.001782,
+    "tendencia_dias": 0.001516,
+    "dias_com_video_28": -0.000494
   },
-  "churn_faixa_1": 0.5707862281603289,
-  "churn_faixa_10": 0.017217011435179237,
+  "churn_faixa_1": 0.570786,
+  "churn_faixa_10": 0.017217,
   "campanha": {
     "custo_contato": 1.0,
     "valor_retido": 40.0,
     "taxa_sucesso": 0.1,
     "risco_minimo": 0.25,
-    "parcela_contatada": 0.5889895291321385,
-    "retorno_alvo": 39224.000000000015,
+    "parcela_contatada": 0.58899,
+    "retorno_alvo": 39224.0,
     "retorno_todos": 22485.0
   }
 }

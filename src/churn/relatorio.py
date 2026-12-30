@@ -51,8 +51,17 @@ def atualizar_readme(r, caminho=None):
     caminho.write_text(texto, encoding="utf-8")
 
 
+def arredondar(v):
+    """Seis casas: evita diferenças de ponto flutuante entre execuções."""
+    if isinstance(v, dict):
+        return {k: arredondar(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [arredondar(x) for x in v]
+    return round(v, 6) if isinstance(v, float) else v
+
+
 def salvar(r, **tabelas):
     c.RESULTADOS.mkdir(exist_ok=True)
-    (c.RESULTADOS / "metricas.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (c.RESULTADOS / "metricas.json").write_text(json.dumps(arredondar(r), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for nome, df in tabelas.items():
         df.to_csv(c.RESULTADOS / f"{nome}.csv", index=False, float_format="%.6f")
