@@ -235,3 +235,8 @@ Thumbs.db        # Windows
 # IDEs
 .vscode/
 .idea/
+
+# Base de dados (baixada por run.py)
+/data/
+!/resultados/*.csv
+!/resultados/metricas.json
