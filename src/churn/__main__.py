@@ -45,7 +45,7 @@ def main():
     relatorio.salvar(r, auditoria=auditoria, retencao=retencao, faixas=faixas,
                      sensibilidade=campanha.sensibilidade(y, prob))
     graficos.auditoria(auditoria)
-    graficos.retencao(retencao)
+    graficos.capa(retencao, r)
     graficos.faixas(faixas)
     graficos.campanha(faixas)
     relatorio.atualizar_readme(r)

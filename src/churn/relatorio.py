@@ -13,14 +13,21 @@ def num(v, casas=0):
     return f"{v:,.{casas}f}".replace(",", "_").replace(".", ",").replace("_", ".")
 
 
+def quadro(pergunta, resposta, recomendacao):
+    """Resumo do topo do README, em três colunas."""
+    colunas = {"Pergunta": (22, pergunta), "Resposta": (39, resposta), "Recomendação": (39, recomendacao)}
+    titulos = "\n".join(f'<th align="left" width="{largura}%">{nome}</th>' for nome, (largura, _) in colunas.items())
+    textos = "\n".join(f"<td>{texto}</td>" for _, texto in colunas.values())
+    return f'<table>\n<tr>\n{titulos}\n</tr>\n<tr valign="top">\n{textos}\n</tr>\n</table>'
+
+
 def blocos(r):
     ret, camp, melhor = r["retencao"], r["campanha"], r["modelos"][r["melhor_modelo"]]
     regra = r["modelos"][r["melhor_regra"]]
-    resumo = f"""> **Pergunta:** quais usuários de um streaming tendem a sumir nas próximas duas semanas, e quem vale a pena tentar reter?
->
-> **Resposta:** frequência é o sinal mais visível. De quem usou o serviço em um só dia da semana, {pct(ret['1 dia'])} voltaram na semana seguinte; de quem usou em quatro dias ou mais, {pct(ret['4 a 7 dias'])}. O modelo separa bem os extremos: sumiram {pct(r['churn_faixa_1'])} dos usuários na faixa de maior risco e {pct(r['churn_faixa_10'])} na de menor.
->
-> **Recomendação:** contatar só quem tem risco acima de {pct(camp['risco_minimo'])}, começando por um piloto com grupo de controle. Com as premissas adotadas, isso rende R$ {num(camp['retorno_alvo'])}, contra R$ {num(camp['retorno_todos'])} ao contatar todos."""
+    resumo = quadro(
+        "Quais usuários de um streaming tendem a sumir nas próximas duas semanas, e quem vale a pena tentar reter?",
+        f"""Frequência é o sinal mais visível. De quem usou o serviço em um só dia da semana, {pct(ret['1 dia'])} voltaram na semana seguinte; de quem usou em quatro dias ou mais, {pct(ret['4 a 7 dias'])}. O modelo separa bem os extremos: sumiram {pct(r['churn_faixa_1'])} dos usuários na faixa de maior risco e {pct(r['churn_faixa_10'])} na de menor.""",
+        f"""Contatar só quem tem risco acima de {pct(camp['risco_minimo'])}, começando por um piloto com grupo de controle. Com as premissas adotadas, isso rende R$ {num(camp['retorno_alvo'])}, contra R$ {num(camp['retorno_todos'])} ao contatar todos.""")
     achados = f"""| Achado | Número | Onde é calculado |
 |---|---|---|
 | Churn em 14 dias no período de teste | {pct(r['churn_teste'], 1)} de {num(r['usuarios_teste'])} usuários | [`sql/04_atributos.sql`](sql/04_atributos.sql) |

@@ -6,6 +6,7 @@ DADOS = RAIZ / "data"
 SQL = RAIZ / "sql"
 DOCS = RAIZ / "docs"
 RESULTADOS = RAIZ / "resultados"
+FONTES = RAIZ / "fontes"
 
 URL = "https://zenodo.org/api/records/7886937/files/raw%20data.zip/content"
 MD5 = "16b9b0f3d96dd7fcb72f047cc0e4cfb0"

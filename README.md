@@ -1,14 +1,38 @@
-# Churn em streaming: quem está prestes a sumir e quem vale a pena reter
+<h1 align="center">Churn em streaming: quem está prestes a sumir e quem vale a pena reter</h1>
+
+<p align="center">Previsão de abandono em um streaming de vídeo, da auditoria da amostra à decisão de quem contatar</p>
+
+<p align="center">
+  <img alt="Python 3.12 ou mais novo" src="https://img.shields.io/badge/Python-3.12%2B-14213d?style=flat-square&logo=python&logoColor=white">
+  <img alt="SQL com DuckDB" src="https://img.shields.io/badge/SQL-DuckDB-14213d?style=flat-square&logo=duckdb&logoColor=white">
+  <img alt="Modelos com scikit-learn" src="https://img.shields.io/badge/modelos-scikit--learn-14213d?style=flat-square&logo=scikitlearn&logoColor=white">
+  <img alt="Código sob licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-5c667a?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#resultados">Resultados</a> ·
+  <a href="#recomendações">Recomendações</a> ·
+  <a href="#como-foi-feito">Método</a> ·
+  <a href="#como-executar">Como executar</a> ·
+  <a href="#limitações-e-próximos-passos">Limitações</a>
+</p>
+
+![Painel: retenção por frequência de uso e retorno da campanha](docs/capa.png)
 
 <!-- inicio:resumo -->
-> **Pergunta:** quais usuários de um streaming tendem a sumir nas próximas duas semanas, e quem vale a pena tentar reter?
->
-> **Resposta:** frequência é o sinal mais visível. De quem usou o serviço em um só dia da semana, 43% voltaram na semana seguinte; de quem usou em quatro dias ou mais, 94%. O modelo separa bem os extremos: sumiram 57% dos usuários na faixa de maior risco e 2% na de menor.
->
-> **Recomendação:** contatar só quem tem risco acima de 25%, começando por um piloto com grupo de controle. Com as premissas adotadas, isso rende R$ 39.224, contra R$ 22.485 ao contatar todos.
+<table>
+<tr>
+<th align="left" width="22%">Pergunta</th>
+<th align="left" width="39%">Resposta</th>
+<th align="left" width="39%">Recomendação</th>
+</tr>
+<tr valign="top">
+<td>Quais usuários de um streaming tendem a sumir nas próximas duas semanas, e quem vale a pena tentar reter?</td>
+<td>Frequência é o sinal mais visível. De quem usou o serviço em um só dia da semana, 43% voltaram na semana seguinte; de quem usou em quatro dias ou mais, 94%. O modelo separa bem os extremos: sumiram 57% dos usuários na faixa de maior risco e 2% na de menor.</td>
+<td>Contatar só quem tem risco acima de 25%, começando por um piloto com grupo de controle. Com as premissas adotadas, isso rende R$ 39.224, contra R$ 22.485 ao contatar todos.</td>
+</tr>
+</table>
 <!-- fim:resumo -->
-
-![Retenção semanal por frequência de uso](docs/capa.png)
 
 ## Contexto
 
@@ -28,7 +52,12 @@ Conquistar um usuário costuma custar mais do que manter um. Mas falar com todo 
 | Marcados como churn que voltaram nos 14 dias seguintes | 43% | [`sql/05_retorno_tardio.sql`](sql/05_retorno_tardio.sql) |
 <!-- fim:achados -->
 
-### Comparação dos modelos
+### O modelo acerta quem vai sumir?
+
+O modelo separa bem os extremos e supera as regras simples, mas o ganho no topo da lista é pequeno.
+
+<details>
+<summary><b>Ver a comparação dos quatro métodos</b></summary>
 
 <!-- inicio:modelos -->
 | Método | AUC | Precisão média | Churn no top 20% | Brier |
@@ -40,6 +69,8 @@ Conquistar um usuário costuma custar mais do que manter um. Mas falar com todo 
 
 O melhor modelo supera a melhor regra em 0,037 de AUC (intervalo de 95%: 0,035 a 0,039). No topo da lista, o ganho é menor: 55,4% contra 54,6% de churn entre os 20% de maior risco.
 <!-- fim:modelos -->
+
+</details>
 
 ![Risco previsto e churn observado por faixa](docs/faixas_de_risco.png)
 
@@ -92,6 +123,7 @@ pytest                           # testes rápidos, sem download
 ├── sql/                 painel, auditoria, retenção, atributos e retorno tardio
 ├── src/churn/           download, modelo, campanha, gráficos e relatório
 ├── tests/               testes com dados pequenos inventados
+├── fontes/              fonte Inter, usada nos gráficos (licença OFL)
 ├── resultados/          métricas e tabelas geradas pelo código
 └── docs/                gráficos gerados pelo código
 ```
